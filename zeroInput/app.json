@@ -1,4 +1,8 @@
 {
   "name": "zeroInput",
-  "displayName": "zeroInput"
+  "displayName": "Zero Input",
+  "version": "1.0.0",
+  "author": "Yagna Kusumanchi",
+  "license": "MIT",
+  "repository": "https://github.com/Yagna123k/zero-input"
 }
