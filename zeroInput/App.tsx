@@ -6,7 +6,6 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 
 import Onboarding from "./screens/Onboarding";
-import Home from "./screens/Home";
 import type { RootStackParamList } from "./types/navigation";
 import TabNavigation from "./navigation/TabNavigation";
 
