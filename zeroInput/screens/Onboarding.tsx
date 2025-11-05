@@ -9,6 +9,7 @@ import Icon from "react-native-vector-icons/Ionicons";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../types/navigation";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import UsagePermission from '../utils/UsagePermission';
 
 type OnboardingNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -45,13 +46,18 @@ const Onboarding: React.FC<Props> = ({ navigation }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPressed, setIsPressed] = useState(false);
 
-
   const handleNext = async () => {
-    if (currentSlide < onboardingSlides.length - 1) {
-      setCurrentSlide(currentSlide + 1);
-    } else {
-      await AsyncStorage.setItem("hasLaunched", "true");
-      navigation.navigate("MainTabs");
+    try {
+      if (currentSlide < onboardingSlides.length - 1) {
+        setCurrentSlide(currentSlide + 1);
+      } else {
+        await AsyncStorage.setItem("hasLaunched", "true");
+
+        await UsagePermission.requestPermission();
+        navigation.navigate("MainTabs");
+      }
+    } catch (error) {
+      console.error("Error in handleNext:", error);
     }
   };
 
